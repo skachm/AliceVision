@@ -152,7 +152,7 @@ macro(OptimizeForArchitecture)
                 message(STATUS "[OptimizeForArchitecture] (!) ${CMAKE_SYSTEM_PROCESSOR} architecture optimization flags applied: ${ARCHITECTURE_CXX_FLAGS}.\nIn case of runtime errors re-compile with TARGET_ARCHITECTURE=none or TARGET_ARCHITECTURE=generic.")
             endif()
             # Set the flags
-            add_compile_options(${ARCHITECTURE_CXX_FLAGS})
+            add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:${ARCHITECTURE_CXX_FLAGS}>)
         endif()
     endif()
 

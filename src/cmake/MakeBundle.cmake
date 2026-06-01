@@ -66,11 +66,14 @@ libjack
 
 function(gp_resolve_item_override context item exepath dirs resolved_item_var resolved_var)
   # avoid log flood for those system libraries with non-absolute path
-  if(item MATCHES "^(api-ms-win-)[^/]+dll")
+  if(item MATCHES "^(api-ms-win-)[^/]+dll"
+     OR item MATCHES "^libomp[0-9]*\\.x86_64\\.dll$")
     # resolve item with fake absolute system path to keep them identified as system libs
     # By doing this, fixup_bundle:
     #   - won't complain about those libraries
     #   - won't embed them in the bundle
+    # Note: libomp*.x86_64.dll is the LLVM OpenMP runtime (/openmp:llvm).
+    # It is not a standard redistributable and must be present on the target machine.
     set(${resolved_item_var} "$ENV{SystemRoot}/system/${item}" PARENT_SCOPE)
     set(${resolved_var} TRUE PARENT_SCOPE)
   endif()
